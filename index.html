@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RajCET Hub - Mega Study Portal</title>
+    
+    <!-- ================================================================= -->
+    <!-- 📊 GOOGLE ANALYTICS CODE (TRACKING FOR STUDENTS/TRAFFIC) -->
+    <!-- ================================================================= -->
+    <!-- Note: Jab aap free Google Analytics account banayenge, toh 'YOUR_ANALYTICS_ID' ki jagah apni ID daal dein -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_ANALYTICS_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'YOUR_ANALYTICS_ID');
+    </script>
+
+    <!-- ================================================================= -->
+    <!-- 💰 GOOGLE ADSENSE CODE (FOR EARNING MONEY VIA ADS) -->
+    <!-- ================================================================= -->
+    <!-- Note: AdSense approval ke baad 'YOUR_ADSENSE_ID' ko apni real publisher ID se badlein -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=YOUR_ADSENSE_ID" crossorigin="anonymous"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f4f6f9;
+            --text-main: #2d3748;
+            --surface: #ffffff;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --border: #e2e8f0;
+            --text-muted: #718096;
+            --bg-accent: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-main); }
+
+        .page-view { display: none; min-height: 100vh; padding: 40px 20px; }
+        .page-view.active-view { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        
+        .container { width: 100%; max-width: 950px; background: var(--surface); border-radius: 16px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+        
+        .app-title { text-align: center; color: var(--primary); font-size: 28px; font-weight: 700; margin-bottom: 5px; }
+        .app-subtitle { text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 30px; }
+        
+        .back-btn { background: #e2e8f0; color: #334155; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 20px; align-self: flex-start; font-size: 13px; display: inline-flex; align-items: center; gap: 5px; }
+        .back-btn:hover { background: #cbd5e1; }
+
+        /* Banner Ads Ki Jagah (Placeholder) */
+        .ad-space-banner {
+            width: 100%;
+            max-width: 728px;
+            min-height: 90px;
+            background: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            margin: 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 12px;
+            border-radius: 8px;
+        }
+
+        /* Login & Form Controls */
+        .login-box { width: 100%; max-width: 450px; background: var(--surface); border-radius: 16px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border); text-align: center; }
+        .input-group { text-align: left; margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+        .form-input-field { width: 100%; padding: 12px 16px; border: 2px solid var(--border); border-radius: 10px; font-size: 15px; outline: none; transition: 0.2s; font-weight: 500; }
+        .form-input-field:focus { border-color: var(--primary); }
+        .login-submit-btn { width: 100%; background: var(--primary); color: white; border: none; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+        .login-submit-btn:hover { background: var(--primary-hover); }
+        
+        .home-menu-grid { display: grid; grid-template-columns: 1fr; gap: 20px; width: 100%; margin-top: 10px; }
+        @media(min-width: 600px) { .home-menu-grid { grid-template-columns: 1fr 1fr; } }
+        
+        .menu-card { background: var(--surface); border: 2px solid var(--border); padding: 35px 20px; border-radius: 14px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .menu-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 8px 20px rgba(79, 70, 229, 0.1); }
+        .menu-icon { font-size: 45px; margin-bottom: 12px; display: block; }
+        .menu-title { font-size: 18px; font-weight: 700; color: #1e293b; }
+        .menu-desc { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+
+        /* Subject Wise Notes Design */
+        .subject-container { margin-bottom: 25px; background: #fafafa; border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+        .subject-header { font-size: 17px; font-weight: 700; color: #1e293b; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--primary); padding-bottom: 6px; }
+        .notes-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media(min-width: 650px) { .notes-grid { grid-template-columns: 1fr 1fr; } }
+        
+        .note-card-item { background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
+        .note-card-item:hover { border-color: var(--primary); background: #fdfdfd; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .note-info-text { font-size: 13.5px; font-weight: 600; color: #334155; max-width: 75%; }
+        .read-btn { background: var(--primary); color: white; border: none; padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .read-btn:hover { background: var(--primary-hover); }
+
+        /* Advanced Deep Reader Paper Styling */
+        .reader-paper { background: #fffdf9; border: 1px solid #eaddc5; padding: 35px; border-radius: 12px; font-size: 15.5px; line-height: 1.9; color: #334155; box-shadow: inset 0 0 30px rgba(218,192,143,0.1); max-height: 75vh; overflow-y: auto; }
+        .reader-paper h2 { color: #1e293b; font-size: 24px; font-weight: 700; border-bottom: 3px double #eaddc5; padding-bottom: 10px; margin-bottom: 20px; }
+        .reader-paper h3 { margin-top: 25px; margin-bottom: 12px; color: var(--primary); font-weight: 700; font-size: 18px; border-left: 4px solid var(--primary); padding-left: 10px; }
+        .reader-paper p { margin-bottom: 15px; text-align: justify; }
+        .reader-paper ul, .reader-paper ol { margin-left: 25px; margin-bottom: 20px; }
+        .reader-paper li { margin-bottom: 10px; }
+        .note-highlight-box { background: #f0fdf4; border-left: 5px solid var(--accent-green); padding: 15px; margin: 20px 0; border-radius: 0 8px 8px 0; font-size: 14.5px; line-height: 1.7; }
+        .note-highlight-box.danger-box { background: #fef2f2; border-left-color: var(--accent-red); color: #991b1b; }
+        .formula-badge { background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px; font-family: monospace; font-weight: 700; font-size: 14px; display: inline-block; margin: 4px 0; }
+        
+        /* Tables inside Reader Paper */
+        .content-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14.5px; }
+        .content-table th, .content-table td { border: 1px solid #cbd5e1; padding: 12px; text-align: left; }
+        .content-table th { background: #f1f5f9; color: #1e293b; font-weight: 600; }
+        .content-table tr:nth-child(even) { background: #f8fafc; }
+
+        /* Test Portal Blocks */
+        .test-list-scroll-box { max-height: 500px; overflow-y: auto; padding-right: 8px; margin-top: 15px; display: flex; flex-direction: column; gap: 12px; }
+        .test-series-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+        .test-series-row.locked-row { background: #f8fafc; opacity: 0.6; cursor: not-allowed; }
+        
+        .start-exam-btn { background: var(--accent-green); color: white; border: none; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .start-exam-btn:hover { background: #059669; }
+        .lock-badge { background: #e2e8f0; color: #64748b; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+
+        .test-top-bar { display: flex; justify-content: space-between; align-items: center; background: #fee2e2; border: 1px solid #fca5a5; padding: 12px 20px; border-radius: 10px; margin-bottom: 20px; font-weight: 600; }
+        .timer-display { color: var(--accent-red); font-size: 16px; font-weight: 700; }
+        .question-counter { font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 10px; }
+        .question-headline { font-size: 17px; font-weight: 600; margin-bottom: 20px; color: #1e293b; }
+        .options-group { display: flex; flex-direction: column; gap: 12px; }
+        .option-button { width: 100%; text-align: left; padding: 14px 20px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 30px; font-size: 14px; cursor: pointer; transition: 0.2s; }
+        .option-button.selected { background: var(--primary) !important; color: white !important; }
+        
+        .test-action-footer { display: flex; justify-content: space-between; margin-top: 25px; }
+        .nav-action-btn { background: #334155; color: white; border: none; padding: 10px 22px; border-radius: 20px; font-weight: 600; cursor: pointer; }
+        .nav-action-btn:disabled { opacity: 0.4; }
+        .submit-exam-btn { background: var(--accent-green); color: white; border: none; padding: 10px 25px; border-radius: 20px; font-weight: 700; cursor: pointer; display: none; }
+
+        .cheat-banner { background: #fef2f2; border: 2px dashed var(--accent-red); padding: 25px; border-radius: 12px; text-align: center; margin-bottom: 25px; color: var(--accent-red); }
+        .score-card { text-align: center; padding: 25px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; margin-bottom: 30px; }
+        .score-num { font-size: 38px; font-weight: 700; color: var(--accent-green); }
+        
+        .leaderboard-section { margin-top: 30px; background: #fafafa; padding: 20px; border-radius: 12px; border: 1px solid var(--border); }
+        .leaderboard-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+        .leaderboard-table th, .leaderboard-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        .leaderboard-table th { background: #f1f5f9; color: #475569; font-weight: 600; }
+        .row-user { background: #f5f3ff; font-weight: 700; color: var(--primary); }
+        
+        .user-profile-bar { display: flex; justify-content: space-between; align-items: center; background: var(--bg-accent); padding: 12px 20px; border-radius: 10px; margin-bottom: 25px; border: 1px solid var(--border); font-size: 14px; }
+        .logout-link { color: var(--accent-red); cursor: pointer; font-weight: 600; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. SECURE LOGIN VIEW -->
+    <div id="view-login" class="page-view">
+        <div class="login-box">
+            <div style="font-size: 40px; margin-bottom: 10px;">🔐</div>
+            <div class="app-title" style="font-size: 24px;">Student Authentication</div>
+            <div class="app-subtitle" style="margin-bottom: 20px;">Apna genuine data fill karke portal activate karein.</div>
+            
+            <div class="input-group">
+                <label for="login-name">पूरा नाम (Full Name)</label>
+                <input type="text" id="login-name" class="form-input-field" placeholder="Eg. Ramesh Kumar">
+            </div>
+
+            <div class="input-group">
+                <label for="login-phone">मोबाइल नंबर (10-Digit Mobile Number)</label>
+                <input type="tel" id="login-phone" class="form-input-field" maxlength="10" placeholder="Eg. 9876XXXXXX" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            </div>
+
+            <button class="login-submit-btn" onclick="processStudentLogin()">Verify & Enter Portal ➔</button>
+        </div>
+    </div>
+
+    <!-- 2. HOME VIEW -->
+    <div id="view-home" class="page-view">
+        <div class="container" style="max-width: 650px;">
+            <div class="app-title">RajCET Study Center</div>
+            <div class="app-subtitle">Complete Syllabus • Detailed Notes & Strict Mock Portal</div>
+            
+            <!-- User Status Info Bar -->
+            <div class="user-profile-bar">
+                <div>👋 Welcome, <b id="display-user-name">Student</b> (<span id="display-user-phone">00000</span>)</div>
+                <div class="logout-link" onclick="processLogout()">Logout</div>
+            </div>
+
+            <!-- Ad Space Top Home -->
+            <div class="ad-space-banner">Advertisement / Google AdSense Space</div>
+
+            <div class="home-menu-grid">
+                <div class="menu-card" onclick="navigateTo('notes')">
+                    <span class="menu-icon">📚</span>
+                    <div class="menu-title">CET Class Notes</div>
+                    <p class="menu-desc">Deep Core Content for All 5 Main Subjects</p>
+                </div>
+                <div class="menu-card" onclick="navigateTo('test-list')">
+                    <span class="menu-icon">🎯</span>
+                    <div class="menu-title">30 Mock Test Series</div>
+                    <p class="menu-desc">50 MCQs | Level Wise Lock System</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. SUBJECT-WISE NOTES VIEW -->
+    <div id="view-notes" class="page-view">
+        <div class="container">
+            <button class="back-btn" onclick="navigateTo('home')">⬅ Back to Home</button>
+            <div class="app-title" style="text-align: left; font-size: 24px; margin-bottom: 5px;">📚 Detailed Core Notes Library</div>
+            <div class="app-subtitle" style="text-align: left; margin-bottom: 25px;">Syllabus ke anusar sabhi deep definitions, tables aur tricks yahan padhein.</div>
+            
+            <!-- Category 1: GK -->
+            <div class="subject-container">
+                <div class="subject-header">🌍 General Knowledge (सामान्य ज्ञान)</div>
+                <div class="notes-grid">
+                    <div class="note-card-item">
+                        <div class="note-info-text">राजस्थान का इतिहास: 1857 की क्रांति (Detailed)</div>
+                        <button class="read-btn" onclick="loadDigitalNote('gk_1')">Read Notes</button>
+                    </div>
+                    <div class="note-card-item">
+                        <div class="note-info-text">भौगोलिक पुनर्गठन: 50 नए जिलों का संपूर्ण विश्लेषण</div>
+                        <button class="read-btn" onclick="loadDigitalNote('gk_2')">Read Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ad Space inside Notes Menu -->
+            <div class="ad-space-banner">Advertisement / Google AdSense Space</div>
+
+            <!-- Category 2: Hindi -->
+            <div class="subject-container">
+                <div class="subject-header">✍️ Hindi Grammar (हिन्दी व्याकरण)</div>
+                <div class="notes-grid">
+                    <div class="note-card-item">
+                        <div class="note-info-text">संधि एवं समास: संपूर्ण नियम, अपवाद व उदाहरण</div>
+                        <button class="read-btn" onclick="loadDigitalNote('hindi_1')">Read Notes</button>
+                    </div>
+                    <div class="note-card-item">
+                        <div class="note-info-text">महत्वपूर्ण विलोम, पर्यायवाची एवं अनेकार्थी कोष</div>
+                        <button class="read-btn" onclick="loadDigitalNote('hindi_2')">Read Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 3: Reasoning -->
+            <div class="subject-container">
+                <div class="subject-header">🧠 Reasoning (तार्किक क्षमता)</div>
+                <div class="notes-grid">
+                    <div class="note-card-item">
+                        <div class="note-info-text">Coding-Decoding & Alphabet Matrix Mastery</div>
+                        <button class="read-btn" onclick="loadDigitalNote('reasoning_1')">Read Notes</button>
+                    </div>
+                    <div class="note-card-item">
+                        <div class="note-info-text">Blood Relations & Direction Sense (Advanced)</div>
+                        <button class="read-btn" onclick="loadDigitalNote('reasoning_2')">Read Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 4: Maths -->
+            <div class="subject-container">
+                <div class="subject-header">🔢 Mathematics (गणित)</div>
+                <div class="notes-grid">
+                    <div class="note-card-item">
+                        <div class="note-info-text">प्रतिशतता एवं अनुपात: Advanced Shortcuts</div>
+                        <button class="read-btn" onclick="loadDigitalNote('maths_1')">Read Notes</button>
+                    </div>
+                    <div class="note-card-item">
+                        <div class="note-info-text">लाभ, हानि, बट्टा एवं चक्रवृद्धि ब्याज (Tricks)</div>
+                        <button class="read-btn" onclick="loadDigitalNote('maths_2')">Read Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 5: Teaching Aptitude -->
+            <div class="subject-container">
+                <div class="subject-header">🎓 Teaching Aptitude (शिक्षण अभिरुचि)</div>
+                <div class="notes-grid">
+                    <div class="note-card-item">
+                        <div class="note-info-text">शिक्षण अधिगम विधियां एवं बाल विकास उपागम</div>
+                        <button class="read-btn" onclick="loadDigitalNote('aptitude_1')">Read Notes</button>
+                    </div>
+                    <div class="note-card-item">
+                        <div class="note-info-text">नेतृत्व क्षमता, व्यावसायिक नैतिकता एवं संप्रेषण</div>
+                        <button class="read-btn" onclick="loadDigitalNote('aptitude_2')">Read Notes</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 4. DIGITAL NOTES CONTENT READER VIEW -->
+    <div id="view-read-note" class="page-view">
+        <div class="container">
+            <button class="back-btn" onclick="navigateTo('notes')">⬅ Back to Subjects</button>
+            <div class="reader-paper" id="note-body-target"></div>
+            <!-- Ad bottom of deep reader paper -->
+            <div class="ad-space-banner">Advertisement / Google AdSense Space</div>
+        </div>
+    </div>
+
+    <!-- 5. TEST LIST VIEW -->
+    <div id="view-test-list" class="page-view">
+        <div class="container">
+            <button class="back-btn" onclick="navigateTo('home')">⬅ Back to Home</button>
+            <div class="app-title" style="text-align: left; font-size: 24px;">🎯 Mock Test Dashboard</div>
+            <div class="app-subtitle" style="text-align: left; margin-bottom: 20px;">⏱️ Each Test: 50 Questions / 50 Mins. Back karne par seedhe 0 marks!</div>
+            <div class="ad-space-banner">Advertisement / Google AdSense Space</div>
+            <div class="test-list-scroll-box" id="test-list-container-ui"></div>
+        </div>
+    </div>
+
+    <!-- 6. EXAM ROOM -->
+    <div id="view-test" class="page-view">
+        <div class="container">
+            <div class="test-top-bar">
+                <div style="font-size:11px; color:#991b1b; letter-spacing: 0.5px;">⚠️ STRICT ANTI-CHEAT ACTIVE (DO NOT EXIT/BACK OUT)</div>
+                <div class="timer-display">⏱️ <span id="clock-countdown">50:00</span></div>
+            </div>
+            <div id="question-render-zone"></div>
+            <!-- Ad Space inside exam hall (Bottom) -->
+            <div class="ad-space-banner" style="min-height:60px; margin-top:20px;">Sticky Exam Banner Ads Slot</div>
+            <div class="test-action-footer">
+                <button class="nav-action-btn" id="prev-btn-trigger" onclick="stepQuestion(-1)">Previous</button>
+                <button class="nav-action-btn" id="next-btn-trigger" onclick="stepQuestion(1)">Next ➔</button>
+                <button class="submit-exam-btn" id="submit-btn-trigger" onclick="finishExamProcess()">Submit Exam 🏁</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. RESULT VIEW -->
+    <div id="view-result" class="page-view">
+        <div class="container">
+            <div class="app-title">📊 Scorecard</div>
+            <div id="cheat-detection-banner" class="cheat-banner" style="display: none;">
+                <h3>🚨 Disqualified / Exited Screen</h3>
+                <p style="font-size:13px; margin-top:5px;">Aapne test window se back/exit kiya ya screen change ki, isiliye strict rules ke tahat aapko 0 Pts diye gaye hain.</p>
+            </div>
+            <div id="normal-score-banner" class="score-card">
+                <div class="score-num"><span id="user-achieved-marks">0</span> / 50</div>
+            </div>
+
+            <!-- Highest CPC Ad spot on Results screen -->
+            <div class="ad-space-banner">Congratulatory Banner Ads (High Earning Block)</div>
+
+            <div class="leaderboard-section">
+                <h3>🏆 Live Leaderboard (All Rajasthan Rank)</h3>
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Student Name</th>
+                            <th>Accuracy</th>
+                            <th>Final Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-rows-target"></tbody>
+                </table>
+            </div>
+
+            <button class="nav-action-btn" style="margin-top:25px; width:100%; background:var(--primary);" onclick="navigateTo('test-list')">🔄 Back to Dashboard</button>
+        </div>
+    </div>
+
+    <script>
+        let studentName = "";
+        let studentPhone = "";
+        let currentActiveTestId = 1;
+        let unlockedLevel = 1; 
+        let examQuestionsPool = [];
+        let activeQuestionIndex = 0;
+        let selectedAnswersMap = {};
+        let examTimerInstance = null;
+        let secondsRemaining = 3000;
+        let isExamActive = false;
+        let antiCheatDisqualified = false;
+
+        // HIGHLY DETAILED DEEP LEARNING LOCAL DATABASE
+        const notesDatabase = {
+            gk_1: `<h2>🌍 राजस्थान का इतिहास: 1857 की सैन्य क्रांति (Full Core Analysis)</h2>
+            <p>1857 की क्रांति के समय राजस्थान में ब्रिटिश शासन का नियंत्रण <b>A.G.G. (Agent to Governor General)</b> के हाथ में था। मुख्य ए.जी.जी. <b>जॉर्ज पैट्रिक लॉरेंस</b> थे। राजस्थान में कुल 6 सैनिक छावनियां थीं, जिनमें से नसीराबाद में सबसे पहले विद्रोह हुआ।</p>
+            <h3>📍 सैनिक छावनियों का विस्तृत विवरण:</h3>
+            <table class="content-table">
+                <tr><th>छावनी का नाम</th><th>मुख्यालय</th><th>सैनिक टुकड़ी</th><th>क्रांति तिथि</th></tr>
+                <tr><td><b>नसीराबाद</b></td><td>अजमेर</td><td>15वीं बंगाल नेटिव इन्फैंट्री</td><td>28 मई 1857</td></tr>
+                <tr><td><b>नीमच</b></td><td>ग्वालियर (M.P.)</td><td>मालवा-मेवाड़ राजपूताना रेजिमेंट</td><td>03 जून 1857</td></tr>
+                <tr><td><b>एरिनपुरा</b></td><td>पाली</td><td>जोधपुर लीजन</td><td>21 अगस्त 1857</td></tr>
+                <tr><td><b>देवली</b></td><td>टोंक</td><td>कोटा कंटीजेंट</td><td>05 जून 1857</td></tr>
+                <tr><td><b>ब्यावर</b></td><td>अजमेर</td><td>मेयर रेजिमेंट</td><td>विद्रोह नहीं किया</td></tr>
+                <tr><td><b>खेरवाड़ा</b></td><td>उदयपुर</td><td>भील कोर (MBC)</td><td>विद्रोह नहीं किया</td></tr>
+            </table>
+            <h3>🔥 प्रमुख विद्रोह और उनके पॉलिटिकल एजेंट (P.A.):</h3>
+            <ul>
+                <li><b>कोटा का विद्रोह (15 अक्टूबर 1857):</b> यह राजस्थान का सबसे सुनियोजित और व्यापक जन-विद्रोह था। यहां के शासक रामसिंह II को क्रांतिकारियों ने महल में नजरबंद कर दिया था। पॉलिटिकल एजेंट <b>मेजर बर्टन</b> और उनके बेटों की हत्या कर सिर पूरे कोटा शहर में घुमाया गया। जयदयाल और मेहराब खान ने इसका नेतृत्व किया था।</li>
+                <li><b>आऊवा का विद्रोह (मारवाड़):</b> ठाकुर कुशाल सिंह चंपावत के नेतृत्व में आऊवा में जबरदस्त क्रांति हुई। इन्होंने अंग्रेजों और जोधपुर की संयुक्त सेना को दो प्रसिद्ध युद्धों में हराया:
+                    <ol>
+                        <li><b>बिथोड़ा का युद्ध (8 सितंबर 1857):</b> कुशाल सिंह ने कैप्टन हीथकोट और मारवाड़ सेनापति ओनाड़ सिंह को हराया।</li>
+                        <li><b>चेलावास का युद्ध (18 सितंबर 1857):</b> इसे 'काले-गोरों का युद्ध' भी कहते हैं। इसमें मारवाड़ के पॉलिटिकल एजेंट <b>मेक मोसन</b> का सिर काटकर आऊवा के किले के दरवाजे पर लटका दिया गया था।</li>
+                    </ol>
+                </li>
+            </ul>
+            <div class="note-highlight-box">
+                <b>🚨 परीक्षा संजीवनी ट्रिक्स (रियासतें और उनके P.A.):</b><br>
+                • <b>मेवाड़ (उदयपुर):</b> मेजर शावर्स (पानी की शावर मेवाड़ की झीलों में चलती है)<br>
+                • <b>मारवाड़ (जोधपुर):</b> मेक मोसन (मौसम खराब होने पर मारवाड़ में रेत उड़ती है)<br>
+                • <b>जयपुर:</b> कर्नल इडन (जयपुर का गार्डन इडन जैसा सुंदर है)<br>
+                • <b>कोटा:</b> मेजर बर्टन (कोटा पहनने के लिए बटन चाहिए)
+            </div>`,
+
+            gk_2: `<h2>🗺️ भौगोलिक पुनर्गठन: 50 जिलों का संपूर्ण प्रमाणिक विश्लेषण</h2>
+            <p>राजस्थान सरकार द्वारा गठित <b>राम लुभाया समिति (Ram Lubhaya Committee)</b> की सिफारिशों के आधार पर राज्य का सबसे बड़ा प्रशासनिक और भौगोलिक पुनर्गठन किया गया। वर्तमान में राजस्थान में कुल <b>50 जिले</b> और <b>10 संभाग (Divisions)</b> हैं।</p>
+            <h3>📊 संभाग स्तरीय पुनर्गठन (10 संभाग):</h3>
+            <p>पहले राज्य में 7 संभाग थे। तीन नए संभाग जोड़े गए हैं: <b>1. सीकर, 2. पाली, 3. बांसवाड़ा</b>। बांसवाड़ा संभाग अब राज्य का सबसे छोटा संभाग है (सिर्फ 3 जिले: बांसवाड़ा, डूंगरपुर, प्रतापगढ़)।</p>
+            <h3>📍 नए जिलों के महत्वपूर्ण भौगोलिक फैक्ट्स:</h3>
+            <ul>
+                <li><b>दूदू (Dudu):</b> यह क्षेत्रफल और जनसंख्या दोनों की दृष्टि से राजस्थान का सबसे छोटा जिला बन गया है। इसमें केवल 3 तहसीलें और 3 उपखंड शामिल हैं। यह सीधे ग्राम पंचायत से जिला बनने वाला भारत का पहला उदाहरण है।</li>
+                <li><b>अनूपगढ़ (Anupgarh):</b> श्रीगंगानगर और बीकानेर से अलग होकर बना। यह जिला अब पाकिस्तान के साथ अंतर्राष्ट्रीय सीमा (रेडक्लिफ रेखा) साझा करता है। इसके साथ ही अंतर्राष्ट्रीय सीमा को छूने वाले जिले अब 5 हो गए हैं (श्रीगंगानगर, अनूपगढ़, बीकानेर, जैसलमेर, बाड़मेर)।</li>
+                <li><b>फलोदी (Phalodi):</b> जोधपुर से अलग होकर बना। यह राज्य का सबसे शुष्क (Dryest) जिला क्षेत्र माना जा रहा है।</li>
+                <li><b>कोटपूतली-बहरोड़ / खैरथल-तिजारा:</b> इन नए जिलों के बनने से एनसीआर (NCR) क्षेत्र और हरियाणा सीमा पर जिलों का नक्शा पूरी तरह बदल गया है।</li>
+            </ul>
+            <div class="note-highlight-box">
+                <b>📌 परीक्षा उपयोगी सारिणी: लैंडलॉक्ड जिले (Landlocked Districts)</b><br>
+                अब राज्य के आंतरिक (जो किसी अन्य राज्य या देश की सीमा को नहीं छूते) जिलों की संख्या बढ़कर 22 हो गई है। जयपुर शहर, जयपुर ग्रामीण, जोधपुर शहर, जोधपुर ग्रामीण, दूदू, दौसा, टोंk, बूंदी, नागौर, डीडवाना-कुचामन, बालोतरा, सांचौर आदि आंतरिक जिले हैं। सांचौर जिला जालौर से अलग होकर बना है और यह गुजरात सीमा के बेहद नजदीक है लेकिन बॉर्डर टच नहीं करता।
+            </div>`,
+
+            hindi_1: `<h2>✍️ हिन्दी व्याकरण: संधि एवं समास (गहन नियम और अपवाद कोष)</h2>
+            <h3>1. संधि विज्ञान (Sandhi Theory)</h3>
+            <p>दो वर्णों के मेल से होने वाले विकार को संधि कहते हैं। संधि के तीन मुख्य प्रकार हैं: स्वर, व्यंजन और विसर्ग।</p>
+            <h4>⭐ स्वर संधि के 5 उपभेद और उनके अचूक नियम:</h4>
+            <ul>
+                <li><b>दीर्घ संधि (आ, ई, ऊ):</b> समान स्वर मिलकर दीर्घ हो जाते हैं। <br><i>उदाहरण:</i> <code>परम + अर्थ = परमार्थ</code> | <code>कवि + ंद्र = कवींद्र</code></li>
+                <li><b>गुण संधि (ए, ओ, अर्):</b> अ/आ के बाद इ/ई आए तो 'ए', उ/ऊ आए तो 'ओ', और ऋ आए तो 'अर्' बनता है। <br><i>उदाहरण:</i> <code>महा + उत्सव = महोत्सव</code> | <code>देव + ऋषि = देवर्षि</code></li>
+                <li><b>वृद्धि संधि (ऐ, औ):</b> अ/आ के बाद ए/ऐ आए तो 'ऐ', ओ/औ आए तो 'औ' बनता है। <br><i>उदाहरण:</i> <code>एक + एक = एकैक</code> | <code>महा + ओज = महौज</code></li>
+                <li><b>यण संधि (य, व, र से पहले आधा अक्षर):</b> इ/उ/ऋ के बाद असमान स्वर आए तो क्रमशः य, व, र बनता है। <br><i>उदाहरण:</i> <code>इति + आदि = इत्यादि</code> | <code>सु + आगत = स्वागत</code></li>
+                <li><b>अयादि संधि (अय, आय, अव, आव):</b> ए, ऐ, ओ, औ के बाद कोई स्वर हो। <br><i>उदाहरण:</i> <code>ने + अन = नयन</code> | <code>पौ + अक = पावक</code></li>
+            </ul>
+            
+            <h3>2. समास विज्ञान (Samas Theory)</h3>
+            <p>संक्षिप्तीकरण को समास कहते हैं। पदों की प्रधानता के आधार पर इसके 6 भेद हैं:</p>
+            <ol>
+                <li><b>अव्ययीभाव समास:</b> प्रथम पद प्रधान और अव्यय होता है। (उदा: यथाशक्ति = शक्ति के अनुसार, आजन्म = जन्म से लेकर)।</li>
+                <li><b>तत्पुरुष समास:</b> द्वितीय पद प्रधान होता है और कारक चिह्नों का लोप होता है। (उदा: राजपुत्र = राजा का पुत्र - संबंध तत्पुरुष)।</li>
+                <li><b>कर्मधारय समास:</b> उपमेय-उपमान या विशेषण-विशेष्य का संबंध होता है। (उदा: चरणकमल = कमल के समान चरण, नीलकमल = नीला है जो कमल)।</li>
+                <li><b>द्विगु समास:</b> प्रथम पद संख्यावाचक होता है। (उदा: त्रिफला = तीन फलों का समूह, चौराहा = चार राहों का समाहार)।</li>
+                <li><b>द्वंद्व समास:</b> दोनों पद प्रधान होते हैं और बीच में 'और' या 'या' का लोप होता है। (उदा: माता-पिता = माता और पिता, लाभ-हानि = लाभ या हानि)।</li>
+                <li><b>बहुव्रीहि समास:</b> कोई भी पद प्रधान नहीं होता, दोनों मिलकर किसी तीसरे विशेष अर्थ की ओर संकेत करते हैं। (उदा: लंबोदर = लंबा है उदर जिनका अर्थात् गणेश)।</li>
+            </ol>
+            <div class="note-highlight-box danger-box">
+                <b>⚠️ परीक्षा के महत्वपूर्ण अपवाद (Confusion Points):</b><br>
+                यदि परीक्षा में <b>'पीतांबर'</b> शब्द आए और विकल्प में कर्मधारय और बहुव्रीहि दोनों हों, तो हमेशा <b>बहुव्रीहि समास</b> को प्राथमिकता दें (पीला है अम्बर जिसका अर्थात कृष्ण)। यदि बहुव्रीहि न हो, तभी कर्मधारय चुनें।
+            </div>`,
+
+            hindi_2: `<h2>📚 महत्वपूर्ण शब्द कोष: पर्यायवाची, विलोम एवं वाक्यांश के लिए एक शब्द</h2>
+            <p>CET परीक्षा में शब्द-सामर्थ्य (Vocabulary) का भारांश लगभग 40% होता है। नीचे सबसे ज्यादा रिपीट होने वाले शब्दों का संकलन दिया गया है:</p>
+            
+            <h3>🔥 टॉप पर्यायवाची शब्द (Synonyms):</h3>
+            <ul>
+                <li><b>अग्नि:</b> अनल, पावक, कृशानु, हुताश, वैश्वानर, जातवेद, दहन।</li>
+                <li><b>कमल:</b> जलज, पंकज, सरोज, राजीव, पुंडरीक, अरविंद, उत्पल, कंज।</li>
+                <li><b>अमृत:</b> सुधा, पीयूष, सोम, अमिय, सुरभोग।</li>
+                <li><b>पृथ्वी:</b> भू, भूमि, अचला, वसुंधरा, मेदिनी, इला, उर्वी।</li>
+                <li><b>इंद्र:</b> सुरेश, देवेंद्र, पुरंदर, शचीपति, मधवा, वासव।</li>
+            </ul>
+
+            <h3>🔄 महत्वपूर्ण विलोम शब्द (Antonyms):</h3>
+            <table class="content-table">
+                <tr><th>शब्द</th><th>विलोम शब्द</th><th>शब्द</th><th>विलोम शब्द</th></tr>
+                <tr><td><b>स्थावर</b></td><td style="color:red; font-weight:bold;">जंगम</td><td><b>अभिज्ञ</b></td><td>अनभिज्ञ</td></tr>
+                <tr><td><b>मूक</b></td><td>वाचाल</td><td><b>उत्कर्ष</b></td><td>अपकर्ष</td></tr>
+                <tr><td><b>अनुराग</b></td><td>विराग</td><td><b>सत्कार</b></td><td>दुत्कार</td></tr>
+                <tr><td><b>शलाघा</b></td><td>निंदा</td><td><b>कृत्रिम</b></td><td>प्राकृत</td></tr>
+            </table>
+
+            <h3>🎯 वाक्यांश के लिए एक शब्द (One Word Substitutions):</h3>
+            <ul>
+                <li>जिसे जीता न जा सके — <b>अजेय</b></li>
+                <li>जो सब कुछ जानता हो — <b>सर्वज्ञ</b></li>
+                <li>जो अल्प (कम) जानता हो — <b>अल्पज्ञ</b></li>
+                <li>जंगल में लगने वाली आग — <b>दावाग्नि (दावानल)</b></li>
+                <li>समुद्र में लगने वाली आग — <b>बड़वाग्नि (बड़वानल)</b></li>
+                <li>पेट की आग — <b>जठराग्नि (जठरानल)</b></li>
+                <li>जो मोक्ष चाहता हो — <b>मुमुक्षु</b></li>
+            </ul>`,
+
+            reasoning_1: `<h2>🧠 Coding-Decoding & Alphabet Matrix Mastery (With Shortcuts)</h2>
+            <p>Coding-Decoding के प्रश्नों को हल करने के लिए अंग्रेजी वर्णमाला के अक्षरों की स्थानीय संख्या (Positions) और उनके विपरीत अक्षर (Opposite Letters) मुजबानी याद होने चाहिए।</p>
+            
+            <h3>💡 स्थानीय मान याद रखने की 'EJOTY' और 'CFILORUX' ट्रिक:</h3>
+            <p>वर्णमाला में आगे से स्थान याद रखने के लिए 5 और 3 के गुणज का उपयोग करें:</p>
+            <ul>
+                <li><span class="formula-badge">E=5, J=10, O=15, T=20, Y=25</span></li>
+                <li><span class="formula-badge">C=3, F=6, I=9, L=12, O=15, R=18, U=21, X=24</span></li>
+            </ul>
+
+            <h3>🔄 विपरीत अक्षर (Reverse Pairs) ज्ञात करने की तकनीक:</h3>
+            <p>किसी भी अक्षर के सीधे स्थान और उसके विपरीत अक्षर के स्थान का योग हमेशा <b>27</b> होता है। जैसे: G का स्थान 7 है, तो इसके विपरीत का स्थान 27 - 7 = 20 (यानी T) होगा।</p>
+            <table class="content-table">
+                <tr><td>A-Z (Azad)</td><td>B-Y (Boy)</td><td>C-X (Crux)</td><td>D-W (Dew)</td><td>E-V (Evening)</td><td>F-U (Fair-Unfair)</td></tr>
+                <tr><td>G-T (GT Road)</td><td>H-S (High School)</td><td>I-R (Indian Rail)</td><td>J-Q (Jaipur Queen)</td><td>K-P (Kota Patna)</td><td>L-O (Love) / M-N</td></tr>
+            </table>`,
+
+            reasoning_2: `<h2>🧠 Blood Relations & Direction Sense (Advanced Diagrams)</h2>
+            <h3>1. रक्त संबंध (Blood Relation) का Tree Chart मॉडल:</h3>
+            <p>संबंधों के उलझाव से बचने के लिए हमेशा पारिवारिक पीढ़ी का आरेख (Generation Tree) बनाएं:</p>
+            <ul>
+                <li><b>लिंग का निर्धारण:</b> पुरुष को <span class="formula-badge">[ + ] (Square Box)</span> और महिला को <span class="formula-badge">( - ) (Circle)</span> से दर्शाएं।</li>
+                <li><b>समान पीढ़ी (भाई-बहन/कजिन):</b> इन्हें एक सिंगल हॉरिजॉन्टल लाइन से जोड़ें <code>A [ + ] —— B ( - )</code></li>
+                <li><b>वैवाहिक जोड़ा (पति-पत्नी):</b> इन्हें डबल लाइन या बराबर के निशान से दर्शाएं <code>A [ + ] ═ B ( - )</code></li>
+            </ul>
+
+            <h3>2. दिशा और दूरी परीक्षण (Direction Sense):</h3>
+            <p><span class="formula-badge">कर्ण = √(आधार² + लंब²)</span></p>
+            <div class="note-highlight-box">
+                <b>💡 ट्रिपलेट याद रखें (Time Savers):</b><br>
+                अगर त्रिभुज की भुजाएं 3 और 4 हैं, तो कर्ण हमेशा 5 होगा। इसी तरह: (5, 12 -> 13), (6, 8 -> 10).
+            </div>`,
+
+            maths_1: `<h2>🔢 Mathematics: प्रतिशतता एवं अनुपात (Super-Fast Shortcuts)</h2>
+            <h3>1. प्रतिशतता (Percentage) का फ्रैक्शन रूल:</h3>
+            <table class="content-table">
+                <tr><td>10% = 1/10</td><td>20% = 1/5</td><td>25% = 1/4</td><td>50% = 1/2</td></tr>
+                <tr><td>16.66% = 1/6</td><td>12.5% = 1/8</td><td>33.33% = 1/3</td><td>11.11% = 1/9</td></tr>
+            </table>
+            <br><span class="formula-badge">Net Percentage Change = x + y + (xy / 100)</span>`,
+
+            maths_2: `<h2>🔢 Mathematics: लाभ, हानि, बट्टा एवं चक्रवृद्धि ब्याज (Tricks)</h2>
+            <br><span class="formula-badge">लाभ % = (त्रुटि / सही मान - त्रुटि) * 100</span>
+            <br><span class="formula-badge">2 वर्ष का अंतर D = P * (R / 100)²</span>`,
+
+            aptitude_1: `<h2>🎓 शिक्षण अभिरुचि: शिक्षण अधिगम विधियां एवं बाल विकास उपागम</h2>
+            <table class="content-table">
+                <tr><th>शिक्षण विधि</th><th>प्रतिपादक / जनक</th></tr>
+                <tr><td><b>किंडरगार्टन (Kindergarten)</b></td><td>फ्रॉबेल (Froebel)</td></tr>
+                <tr><td><b>प्रोजेक्ट / योजना विधि</b></td><td>किल्पैट्रिक (Kilpatrick)</td></tr>
+                <tr><td><b>आगमन विधि (Inductive)</b></td><td>अरस्तू</td></tr>
+            </table>`,
+
+            aptitude_2: `<h2>🎓 शिक्षण अभिरुचि: नेतृत्व क्षमता, व्यावसायिक नैतिकता एवं संप्रेषण</h2>
+            <p>शिक्षण की सर्वश्रेष्ठ नेतृत्व शैली <b>लोकतांत्रिक शैली (Democratic Style)</b> है।</p>`
+        };
+
+        const coreBaseQuestions = [
+            { text: "अरावली पर्वतमाला की सर्वोच्च चोटी 'गुरु शिखर' की कुल ऊंचाई कितनी है", alternatives: ["1722 मीटर", "1597 मीटर", "1380 मीटर", "1730 मीटर"], correct: 0 },
+            { text: "राजस्थान में 1857 की क्रांति का प्रथम विद्रोह किस छावनी में भड़का था", alternatives: ["एरिनपुरा", "नीमच", "नसीराबाद", "खेरवाड़ा"], correct: 2 },
+            { text: "वर्तमान में पुनर्गठन के बाद राजस्थान में कुल कितने जिले और संभाग हैं", alternatives: ["33 जिले और 7 संभाग", "50 जिले और 10 संभाग", "53 जिले और 11 संभाग", "50 जिले और 7 संभाग"], correct: 1 },
+            { text: "राजस्थान के प्रथम राज्यपाल (Governor) कौन थे", alternatives: ["महारानी मानसिंह II", "सरदार गुरुमुख निहाल सिंह", "हीरालाल शास्त्री", "डॉ. सम्पूर्णानन्द"], correct: 1 },
+            { text: "प्रसिद्ध 'हल्दीघाटी का युद्ध' किस वर्ष लड़ा गया था", alternatives: ["1572 ई.", "1576 ई.", "1582 ई.", "1567 ई."], correct: 1 }
+        ];
+
+        const availableTestsConfig = Array.from({length: 30}, (_, i) => ({ id: i+1, title: `Test Series ${i+1 < 10 ? '0'+(i+1) : i+1}` }));
+
+        window.onload = function() {
+            const savedName = localStorage.getItem('cet_student_name');
+            const savedPhone = localStorage.getItem('cet_student_phone');
+            const savedLevel = localStorage.getItem('cet_unlocked_level');
+            
+            if(savedLevel) { unlockedLevel = parseInt(savedLevel); }
+
+            if (savedName && savedPhone) {
+                studentName = savedName; studentPhone = savedPhone;
+                setupHomeDashboard();
+            } else {
+                navigateTo('login');
+            }
+        };
+
+        function processStudentLogin() {
+            const nameInput = document.getElementById('login-name').value.trim();
+            const phoneInput = document.getElementById('login-phone').value.trim();
+
+            if (!nameInput) { alert("कृपया अपना पूरा नाम दर्ज करें!"); return; }
+            if (phoneInput.length !== 10) { alert("कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें!"); return; }
+
+            studentName = nameInput; studentPhone = phoneInput;
+            localStorage.setItem('cet_student_name', studentName);
+            localStorage.setItem('cet_student_phone', studentPhone);
+            if(!localStorage.getItem('cet_unlocked_level')) { localStorage.setItem('cet_unlocked_level', '1'); }
+            setupHomeDashboard();
+        }
+
+        function setupHomeDashboard() {
+            document.getElementById('display-user-name').innerText = studentName;
+            document.getElementById('display-user-phone').innerText = studentPhone.replace(/.(?=.{4})/g, "X"); 
+            navigateTo('home');
+        }
+
+        function processLogout() {
+            if(confirm("Kya aap sahi me logout karna chahte hain?")) {
+                localStorage.clear(); unlockedLevel = 1; navigateTo('login');
+            }
+        }
+
+        function navigateTo(targetView) {
+            document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active-view'));
+            document.getElementById(`view-${targetView}`).classList.add('active-view');
+            if (targetView === 'test-list') renderTestListDashboard();
+
+            // GA4 Custom View Tracking Trigger
+            if(typeof gtag === 'function') {
+                gtag('event', 'screen_view', { 'screen_name': targetView });
+            }
+        }
+
+        function loadDigitalNote(noteKey) {
+            document.getElementById('note-body-target').innerHTML = notesDatabase[noteKey] || "<h3>Content Not Available</h3>";
+            navigateTo('read-note');
+            document.getElementById('note-body-target').scrollTop = 0;
+        }
+
+        function renderTestListDashboard() {
+            const container = document.getElementById('test-list-container-ui');
+            container.innerHTML = "";
+            availableTestsConfig.forEach(test => {
+                const isLocked = test.id > unlockedLevel;
+                const row = document.createElement('div');
+                row.className = `test-series-row ${isLocked ? 'locked-row' : ''}`;
+                row.innerHTML = `
+                    <div><b>${test.title}</b><br><small style='color:gray;'>50 Questions • 50 Mins</small></div>
+                    <div>${isLocked ? `<span class="lock-badge">🔒 Locked</span>` : `<button class="start-exam-btn" onclick="startSelectedTest(${test.id})">Start Test</button>`}</div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function getDailySeed(testId) { const today = new Date(); return today.getDate() + today.getMonth() + testId; }
+
+        function generate50QuestionsPool(testId) {
+            let seed = getDailySeed(testId); let final50Pool = [];
+            const phrasingFormats = [
+                { pre: "ध्यानपूर्वक उत्तर दें: ", post: " का सही विकल्प चुनें।" },
+                { pre: "CET Mock Question: ", post: "?" }
+            ];
+            for (let styleCycle = 0; styleCycle < 10; styleCycle++) {
+                let currentFormat = phrasingFormats[(styleCycle + testId) % phrasingFormats.length];
+                coreBaseQuestions.forEach((q, idx) => {
+                    let morphedText = `${currentFormat.pre}${q.text}${currentFormat.post}`;
+                    let optionsMeta = q.alternatives.map((text, i) => ({ text, isCorrect: i === q.correct }));
+                    let optionSeed = seed + idx + styleCycle * 10;
+                    for (let i = optionsMeta.length - 1; i > 0; i--) {
+                        optionSeed = (optionSeed * 9301 + 49297) % 233280;
+                        const j = Math.floor((optionSeed / 233280) * (i + 1));
+                        let tmp = optionsMeta[i]; optionsMeta[i] = optionsMeta[j]; optionsMeta[j] = tmp;
+                    }
+                    final50Pool.push({ text: morphedText, alternatives: optionsMeta.map(o => o.text), correct: optionsMeta.findIndex(o => o.isCorrect) });
+                });
+            }
+            return final50Pool;
+        }
+
+        function startSelectedTest(testId) {
+            currentActiveTestId = testId; activeQuestionIndex = 0; selectedAnswersMap = {}; secondsRemaining = 3000; antiCheatDisqualified = false;
+            examQuestionsPool = generate50QuestionsPool(testId);
+            clearInterval(examTimerInstance); isExamActive = true;
+            examTimerInstance = setInterval(runClockCountdown, 1000);
+            navigateTo('test'); renderExamQuestion();
+        }
+
+        function runClockCountdown() {
+            let mins = Math.floor(secondsRemaining / 60); let secs = secondsRemaining % 60;
+            document.getElementById('clock-countdown').innerText = `${mins < 10 ? "0"+mins : mins}:${secs < 10 ? "0"+secs : secs}`;
+            if (secondsRemaining <= 0) finishExamProcess();
+            secondsRemaining--;
+        }
+
+        function renderExamQuestion() {
+            const container = document.getElementById('question-render-zone');
+            const q = examQuestionsPool[activeQuestionIndex];
+            let optionsHTML = "";
+            q.alternatives.forEach((text, idx) => {
+                optionsHTML += `<button class="option-button ${selectedAnswersMap[activeQuestionIndex] === idx ? 'selected' : ''}" onclick="recordChoice(${idx})">${String.fromCharCode(65 + idx)}. ${text}</button>`;
+            });
+            container.innerHTML = `<div class="question-counter">Sawaal ${activeQuestionIndex + 1}/50</div><div class="question-headline">${q.text}</div><div class="options-group">${optionsHTML}</div>`;
+            document.getElementById('prev-btn-trigger').disabled = (activeQuestionIndex === 0);
+            document.getElementById('next-btn-trigger').style.display = activeQuestionIndex === 49 ? "none" : "block";
+            document.getElementById('submit-btn-trigger').style.display = activeQuestionIndex === 49 ? "block" : "none";
+        }
+
+        function recordChoice(idx) { selectedAnswersMap[activeQuestionIndex] = idx; renderExamQuestion(); }
+        function stepQuestion(dir) { activeQuestionIndex += dir; renderExamQuestion(); }
+
+        document.addEventListener("visibilitychange", function() { 
+            if (isExamActive && document.hidden) { antiCheatDisqualified = true; finishExamProcess(); } 
+        });
+
+        function finishExamProcess() {
+            isExamActive = false; clearInterval(examTimerInstance); let score = 0;
+            if (antiCheatDisqualified) {
+                document.getElementById('normal-score-banner').style.display = "none";
+                document.getElementById('cheat-detection-banner').style.display = "block"; score = 0;
+            } else {
+                document.getElementById('cheat-detection-banner').style.display = "none";
+                document.getElementById('normal-score-banner').style.display = "block";
+                examQuestionsPool.forEach((q, idx) => { if (selectedAnswersMap[idx] === q.correct) score++; });
+                document.getElementById('user-achieved-marks').innerText = score;
+                if (currentActiveTestId === unlockedLevel && unlockedLevel < 30) {
+                    unlockedLevel++; localStorage.setItem('cet_unlocked_level', unlockedLevel.toString());
+                }
+            }
+            const tbody = document.getElementById('leaderboard-rows-target');
+            let userAccuracy = antiCheatDisqualified ? "0%" : Math.round((score / 50) * 100) + "%";
+            let maskedPhone = studentPhone.substring(0,3) + "XXXX" + studentPhone.substring(7);
+            tbody.innerHTML = `
+                <tr class="row-user"><td>#1</td><td>${studentName} (${maskedPhone})</td><td>${userAccuracy}</td><td>${score} / 50</td></tr>
+                <tr><td>#2</td><td>Suresh Kumar (982XXXXX12)</td><td>92%</td><td>46 / 50</td></tr>
+            `;
+            navigateTo('result');
+        }
+    </script>
+</body>
+</html>
